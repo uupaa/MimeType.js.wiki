@@ -42,14 +42,14 @@ var SUFFIXES = {
 - [WMMimeType.isImage][isImage] 拡張子が画像系のものなら true を返します
 - [WMMimeType.isAudio][isAudio] 拡張子が音声系のものなら true を返します
 - [WMMimeType.isVideo][isVideo] 拡張子が映像系のものなら true を返します
-- [WMMimeType.getMimeType][getMimeType] 拡張子から MimeType を返します
+- [WMMimeType.getType][getType] 拡張子から MimeType を返します
 
 [isText]: #wnmimetypeistext
 [isFont]: #wnmimetypeisfont
 [isImage]: #wnmimetypeisimage
 [isAudio]: #wnmimetypeisaudio
 [isVideo]: #wnmimetypeisvideo
-[getMimeType]: #wnmimetypegetmimetype
+[getType]: #wnmimetypegettype
 
 ## WMMimeType.isText
 
@@ -62,8 +62,12 @@ ext は大文字小文字と、先頭のドットを無視して比較します�
 // code
 function isText(ext) { // @arg IgnoreCaseString - "ext" or ".ext"
                        // @ret Boolean
-    return /^text/.test(getMimeType(ext));
+    return /^text/.test(getType(ext));
 }
+```
+
+```js
+WMMimeType.isText(".html") // true
 ```
 
 
@@ -78,10 +82,13 @@ ext は大文字小文字と、先頭のドットを無視して比較します�
 // code
 function isFont(ext) { // @arg IgnoreCaseString - "ext" or ".ext"
                        // @ret Boolean
-    return /font/.test(getMimeType(ext));
+    return /font/.test(getType(ext));
 }
 ```
 
+```js
+WMMimeType.isFont(".otf") // true
+```
 
 ## WMMimeType.isImage
 
@@ -94,10 +101,13 @@ ext は大文字小文字と、先頭のドットを無視して比較します�
 // code
 function isImage(ext) { // @arg IgnoreCaseString - "ext" or ".ext"
                         // @ret Boolean
-    return /^image/.test(getMimeType(ext));
+    return /^image/.test(getType(ext));
 }
 ```
 
+```js
+WMMimeType.isImage(".png") // true
+```
 
 ## WMMimeType.isAudio
 
@@ -110,9 +120,14 @@ ext は大文字小文字と、先頭のドットを無視して比較します�
 // code
 function isAudio(ext) { // @arg IgnoreCaseString - "ext" or ".ext"
                         // @ret Boolean
-    return /^audio/.test(getMimeType(ext));
+    return /^audio/.test(getType(ext));
 }
 ```
+
+```js
+WMMimeType.isAudio(".m4a") // true
+```
+
 
 ## WMMimeType.isVideo
 
@@ -125,27 +140,35 @@ ext は大文字小文字と、先頭のドットを無視して比較します�
 // code
 function isVideo(ext) { // @arg IgnoreCaseString - "ext" or ".ext"
                         // @ret Boolean
-    return /^video/.test(getMimeType(ext));
+    return /^video/.test(getType(ext));
 }
 ```
 
+```js
+WMMimeType.isVideo(".mpg") // true
+```
 
-## WMMimeType.getMimeType
+## WMMimeType.getType
 
-WMMimeType.getMimeType(ext:IgnoreCaseString):String は ext に対応する MimeType を返します。
+WMMimeType.getType(ext:IgnoreCaseString):String は ext に対応する MimeType を返します。
 
 ext は大文字小文字と、先頭のドットを無視します。  
 サポートしていない拡張子を指定した場合は、"application/octet-stream" を返します。
 
 ```js
 // code
-function getMimeType(ext) { // @arg IgnoreCaseStrign - file extension. "ext" or ".ext"
-                            // @ret String - mime type
+function getType(ext) { // @arg IgnoreCaseStrign - file extension. "ext" or ".ext"
+                        // @ret String - mime type
 //{@dev
-    $valid($type(ext, "String"), getMimeType, "ext");
+    $valid($type(ext, "String"), getType, "ext");
 //}@dev
 
     ext = ext.replace(/^./, "").toLowerCase();
-    return SUFFIXES[ext] || SUFFIXES["bin"];
+    return MIMETYPES[ext] || MIMETYPES["bin"];
 }
+```
+
+```js
+WMMimeType.getType("svg");   // "image/svg+xml"
+WMMimeType.getType(".json"); // "application/json"
 ```
