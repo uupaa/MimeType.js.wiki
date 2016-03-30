@@ -15,7 +15,7 @@ If you want [publish to global namespace](https://github.com/uupaa/WebModule/wik
 - [MimeType.isVideo](#mimetypeisvideo) - 拡張子が映像系なら true を返します
 - [MimeType.getMimeType](#mimetypegetmimetype) - 拡張子から MimeType を返します
 
-サポートしている[MimeTypeの一覧](MimeTypeList)も参照してください。
+サポートしている [MimeTypeの一覧](MimeTypeList) も参照してください。
 
 ## MimeType.isText
 
